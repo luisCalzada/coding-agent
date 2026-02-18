@@ -4,6 +4,8 @@ using System.ClientModel;
 
 var prompt = "";
 
+// Code to grab the prompt passed by the user when calling it through the cli.
+// prompt should be passed under the -p flag, so we are looking for the flag to get the prompt
 for (int i = 0; i < args.Length; i++)
 {
     if (args[i] == "-p" && i + 1 < args.Length)
