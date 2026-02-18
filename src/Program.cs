@@ -34,8 +34,29 @@ var client = new ChatClient(
     options: new OpenAIClientOptions { Endpoint = new Uri(baseUrl) }
 );
 
+ChatTool readFileTool = ChatTool.CreateFunctionTool(
+    functionName: "read_file",
+    functionDescription: "Read and return the contents of a file",
+    functionParameters: BinaryData.FromBytes("""
+        {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "The path to the file to read"
+                }
+            },
+            "required": [ "file_path" ]
+        }
+        """u8.ToArray())
+);
+var chatCompletionOptions = new ChatCompletionOptions();
+chatCompletionOptions.Tools.Add(readFileTool);
+
+
 ChatCompletion response = client.CompleteChat(
-    [new UserChatMessage(prompt)]
+    [new UserChatMessage(prompt)],
+    chatCompletionOptions
 );
 
 if (response.Content == null || response.Content.Count == 0)
