@@ -2,6 +2,7 @@ using OpenAI;
 using OpenAI.Chat;
 using System.ClientModel;
 using tools;
+using System.IO;
 
 var prompt = "";
 
@@ -46,9 +47,19 @@ ChatCompletion response = client.CompleteChat(
     chatCompletionOptions
 );
 
+
 if (response.Content == null || response.Content.Count == 0)
 {
     throw new Exception("No choices in response");
+}
+
+if (response.ToolCalls != null && response.ToolCalls.Count > 0)
+{
+    if (response.ToolCalls.FirstOrDefault().FunctionName.Equals("read_file"))
+    {
+        var fileContents = File.ReadAllText(response.ToolCalls.First().FunctionArguments.ToString());
+        Console.WriteLine(fileContents);
+    }
 }
 
 // You can use print statements as follows for debugging, they'll be visible when running tests.
