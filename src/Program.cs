@@ -3,6 +3,7 @@ using OpenAI.Chat;
 using System.ClientModel;
 using tools;
 using System.IO;
+using System.Text.Json;
 
 var prompt = "";
 
@@ -59,7 +60,8 @@ if (response.ToolCalls != null && response.ToolCalls.Count > 0)
     if (toolCall.FunctionName.Equals("read_file"))
     {
         Console.WriteLine($"toolCall.Argument: {toolCall.FunctionArguments}");
-        var fileContents = File.ReadAllText(toolCall.FunctionArguments.ToString());
+        var readFileEnvelope = JsonSerializer.Deserialize<ReadFileToolEnvelope>(toolCall.FunctionArguments.ToString());
+        var fileContents = File.ReadAllText(readFileEnvelope.File_path);
         Console.WriteLine(fileContents);
     }
 }
