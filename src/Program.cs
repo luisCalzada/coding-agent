@@ -60,7 +60,7 @@ if (response.ToolCalls != null && response.ToolCalls.Count > 0)
     if (toolCall.FunctionName.Equals("read_file"))
     {
         Console.WriteLine($"toolCall.Argument: {toolCall.FunctionArguments}");
-        var readFileEnvelope = JsonSerializer.Deserialize<ReadFileToolEnvelope>(toolCall.FunctionArguments.ToString());
+        var readFileEnvelope = JsonSerializer.Deserialize<ReadFileToolEnvelope>(toolCall.FunctionArguments);
         Console.WriteLine($"After deserialize: {readFileEnvelope}");
         var fileContents = File.ReadAllText(readFileEnvelope.File_path);
         Console.WriteLine(fileContents);
