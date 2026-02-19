@@ -55,9 +55,11 @@ if (response.Content == null || response.Content.Count == 0)
 
 if (response.ToolCalls != null && response.ToolCalls.Count > 0)
 {
-    if (response.ToolCalls.FirstOrDefault().FunctionName.Equals("read_file"))
+    var toolCall = response.ToolCalls.First();
+    if (toolCall.FunctionName.Equals("read_file"))
     {
-        var fileContents = File.ReadAllText(response.ToolCalls.First().FunctionArguments.ToString());
+        Console.WriteLine($"toolCall.Argument: {toolCall.FunctionArguments}");
+        var fileContents = File.ReadAllText(toolCall.FunctionArguments.ToString());
         Console.WriteLine(fileContents);
     }
 }
