@@ -1,7 +1,11 @@
+using System.Text.Json.Serialization;
+
 namespace tools
 {
-    class ReadFileToolEnvelope
+    // Envelope that mirrors the tool's JSON schema
+    public class ReadFileToolEnvelope
     {
-        public string File_path { get; set; }
+        [JsonPropertyName("file_path")]
+        public string FilePath { get; set; } = string.Empty;
     }
 }

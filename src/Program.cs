@@ -60,9 +60,16 @@ if (response.ToolCalls != null && response.ToolCalls.Count > 0)
     if (toolCall.FunctionName.Equals("read_file"))
     {
         Console.WriteLine($"toolCall.Argument: {toolCall.FunctionArguments}");
-        var readFileEnvelope = JsonSerializer.Deserialize<ReadFileToolEnvelope>(toolCall.FunctionArguments);
+        var readFileEnvelope = JsonSerializer.Deserialize<ReadFileToolEnvelope>(
+            toolCall.FunctionArguments.ToString(),
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
+        );
+        if (readFileEnvelope?.FilePath is not { Length: > 0 })
+        {
+            throw new InvalidDataException("Tool arguments missing required file_path.");
+        }
         Console.WriteLine($"After deserialize: {readFileEnvelope}");
-        var fileContents = File.ReadAllText(readFileEnvelope.File_path);
+        var fileContents = File.ReadAllText(readFileEnvelope.FilePath);
         Console.WriteLine(fileContents);
     }
 }
