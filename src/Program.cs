@@ -68,7 +68,7 @@ if (response.ToolCalls != null && response.ToolCalls.Count > 0)
         {
             throw new InvalidDataException("Tool arguments missing required file_path.");
         }
-        Console.WriteLine($"After deserialize: {readFileEnvelope}");
+        Console.WriteLine($"After deserialize: {readFileEnvelope.FilePath}");
         var fileContents = File.ReadAllText(readFileEnvelope.FilePath);
         Console.WriteLine(fileContents);
     }
