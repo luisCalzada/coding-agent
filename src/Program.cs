@@ -48,7 +48,7 @@ var modelIsWorking = true;
 
 while (modelIsWorking)
 {
-    Console.WriteLine(messagesHistory);
+    Console.WriteLine(messagesHistory.Last().Content);
     ChatCompletion response = client.CompleteChat(
         messagesHistory,
         chatCompletionOptions
