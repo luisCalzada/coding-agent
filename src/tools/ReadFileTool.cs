@@ -1,6 +1,7 @@
 using OpenAI;
 using OpenAI.Chat;
 using System.ClientModel;
+using System.Text.Json;
 
 namespace tools
 {
@@ -25,6 +26,25 @@ namespace tools
                 """u8.ToArray())
             );
             return readFileTool;
+        }
+
+        public static String UseTool(String filePath)
+        {
+            
+            return File.ReadAllText(filePath);
+        }
+
+        public static ReadFileToolEnvelope GetEnvelopeFromChatTool(ChatToolCall toolCall)
+        {
+            var readFileEnvelope = JsonSerializer.Deserialize<ReadFileToolEnvelope>(
+                toolCall.FunctionArguments.ToString(),
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
+            );
+            if (readFileEnvelope?.FilePath is not { Length: > 0 })
+            {
+                throw new InvalidDataException("Tool arguments missing required file_path.");
+            }
+            return readFileEnvelope;
         }
     }
 }

@@ -59,17 +59,8 @@ if (response.ToolCalls != null && response.ToolCalls.Count > 0)
     var toolCall = response.ToolCalls.First();
     if (toolCall.FunctionName.Equals("read_file"))
     {
-        //Console.WriteLine($"toolCall.Argument: {toolCall.FunctionArguments}");
-        var readFileEnvelope = JsonSerializer.Deserialize<ReadFileToolEnvelope>(
-            toolCall.FunctionArguments.ToString(),
-            new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
-        );
-        if (readFileEnvelope?.FilePath is not { Length: > 0 })
-        {
-            throw new InvalidDataException("Tool arguments missing required file_path.");
-        }
-        //Console.WriteLine($"After deserialize: {readFileEnvelope.FilePath}");
-        var fileContents = File.ReadAllText(readFileEnvelope.FilePath);
+        var readFileEnvelope = ReadFileTool.GetEnvelopeFromChatTool(toolCall);
+        var fileContents = ReadFileTool.UseTool(readFileEnvelope.FilePath);
         Console.WriteLine(fileContents);
     }
 }
