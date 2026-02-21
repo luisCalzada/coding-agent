@@ -43,30 +43,45 @@ ChatCompletionOptions chatCompletionOptions = new()
     Tools = {readFileTool},
 };
 
-ChatCompletion response = client.CompleteChat(
-    [new UserChatMessage(prompt)],
-    chatCompletionOptions
-);
+List<ChatMessage> messagesHistory = [new UserChatMessage(prompt)];
+var modelIsWorking = true;
 
-
-if (response.Content == null || response.Content.Count == 0)
+while (modelIsWorking)
 {
-    throw new Exception("No choices in response");
-}
+    ChatCompletion response = client.CompleteChat(
+        messagesHistory,
+        chatCompletionOptions
+    );
+    
+    messagesHistory.Add(new AssistantChatMessage(response.Content));
 
-if (response.ToolCalls != null && response.ToolCalls.Count > 0)
-{
-    var toolCall = response.ToolCalls.First();
-    if (toolCall.FunctionName.Equals("read_file"))
+    if (response.Content == null || response.Content.Count == 0)
     {
-        var readFileEnvelope = ReadFileTool.GetEnvelopeFromChatTool(toolCall);
-        var fileContents = ReadFileTool.UseTool(readFileEnvelope.FilePath);
-        Console.WriteLine(fileContents);
+        throw new Exception("No choices in response");
     }
+
+    // Is the LLM done processing?
+    if (response.FinishReason == ChatFinishReason.Stop)
+    {
+        modelIsWorking = false;
+        Console.WriteLine(response.Content);
+    }
+
+    if (response.ToolCalls != null && response.ToolCalls.Count > 0)
+    {
+        var toolCall = response.ToolCalls.First();
+        if (toolCall.FunctionName.Equals("read_file"))
+        {
+            var readFileEnvelope = ReadFileTool.GetEnvelopeFromChatTool(toolCall);
+            var fileContents = ReadFileTool.UseTool(readFileEnvelope.FilePath);
+            var toolCallResponse = new ToolChatMessage(toolCall.Id, fileContents);
+            messagesHistory.Add(toolCallResponse);
+        }
+    }
+    // TODO:  determine if the LLM model is still thinking
+    // and it needs another conversationComplete call
 }
 
 // You can use print statements as follows for debugging, they'll be visible when running tests.
 Console.Error.WriteLine("Logs from your program will appear here!");
 
-// TODO: Uncomment the line below to pass the first stage
-Console.Write(response.Content[0].Text);
