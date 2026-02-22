@@ -77,10 +77,5 @@ while (modelIsWorking)
             messagesHistory.Add(toolCallResponse);
         }
     }
-    // TODO:  determine if the LLM model is still thinking
-    // and it needs another conversationComplete call
 }
-
-// You can use print statements as follows for debugging, they'll be visible when running tests.
-Console.Error.WriteLine("Logs from your program will appear here!");
 
