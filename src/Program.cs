@@ -54,7 +54,7 @@ while (modelIsWorking)
         chatCompletionOptions
     );
     
-    messagesHistory.Add(new AssistantChatMessage(response.Content));
+    messagesHistory.Add(new AssistantChatMessage(response));
 
     if (response.Content == null || response.Content.Count == 0)
     {
