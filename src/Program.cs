@@ -48,7 +48,6 @@ var modelIsWorking = true;
 
 while (modelIsWorking)
 {
-    Console.WriteLine(messagesHistory.Last().Content);
     ChatCompletion response = client.CompleteChat(
         messagesHistory,
         chatCompletionOptions
@@ -65,7 +64,7 @@ while (modelIsWorking)
     if (response.FinishReason == ChatFinishReason.Stop)
     {
         modelIsWorking = false;
-        Console.WriteLine(response.Content);
+        Console.WriteLine(response.Content.First().Text);
     }
 
     if (response.ToolCalls != null && response.ToolCalls.Count > 0)
