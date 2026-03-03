@@ -38,9 +38,10 @@ var client = new ChatClient(
 );
 
 var readFileTool = ReadFileTool.GetTool();
+var writeFileTool = WriteFileTool.GetTool();
 ChatCompletionOptions chatCompletionOptions = new()
 {
-    Tools = {readFileTool},
+    Tools = {readFileTool, writeFileTool},
 };
 
 List<ChatMessage> messagesHistory = [new UserChatMessage(prompt)];
