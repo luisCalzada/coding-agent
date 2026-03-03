@@ -80,7 +80,11 @@ while (modelIsWorking)
         if (toolCall.FunctionName.Equals("write_file"))
         {
             var writeFileEnvelope = WriteFileTool.GetEnvelopeFromChatTool(toolCall);
-            WriteFileTool.UseTool(writeFileEnvelope);
+            if (WriteFileTool.UseTool(writeFileEnvelope))
+            {
+                var toolCallResponse = new ToolChatMessage(toolCall.Id, "Successfully wrote to file");
+                messagesHistory.Add(toolCallResponse);
+            }
         }
     }
 }
