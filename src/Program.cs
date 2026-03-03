@@ -55,11 +55,6 @@ while (modelIsWorking)
     );
     messagesHistory.Add(new AssistantChatMessage(response));
 
-    if (response.Content == null || response.Content.Count == 0)
-    {
-        throw new Exception("No choices in response");
-    }
-
     // Is the LLM done processing?
     if (response.FinishReason == ChatFinishReason.Stop)
     {
