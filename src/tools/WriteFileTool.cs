@@ -32,11 +32,11 @@ namespace tools
             return readFileTool;
         }
 
-        public static bool UseTool(String filePath, String content)
+        public static bool UseTool(WriteFileToolEnvelope writeFileToolEnvelope)
         {
             try
             {
-                File.WriteAllText(filePath, content);    
+                File.WriteAllText(writeFileToolEnvelope.FilePath, writeFileToolEnvelope.Content);
                 return true;
             }
             catch (Exception ex)

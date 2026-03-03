@@ -76,6 +76,11 @@ while (modelIsWorking)
             var toolCallResponse = new ToolChatMessage(toolCall.Id, fileContents);
             messagesHistory.Add(toolCallResponse);
         }
+        if (toolCall.FunctionName.Equals("write_file"))
+        {
+            var writeFileEnvelope = WriteFileTool.GetEnvelopeFromChatTool(toolCall);
+            WriteFileTool.UseTool(writeFileEnvelope);
+        }
     }
 }
 
