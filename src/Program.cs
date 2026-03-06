@@ -39,9 +39,11 @@ var client = new ChatClient(
 
 var readFileTool = ReadFileTool.GetTool();
 var writeFileTool = WriteFileTool.GetTool();
+var bashTool = BashTool.GetTool();
+
 ChatCompletionOptions chatCompletionOptions = new()
 {
-    Tools = {readFileTool, writeFileTool},
+    Tools = {readFileTool, writeFileTool, bashTool},
 };
 
 List<ChatMessage> messagesHistory = [new UserChatMessage(prompt)];
@@ -80,6 +82,13 @@ while (modelIsWorking)
                 var toolCallResponse = new ToolChatMessage(toolCall.Id, "Successfully wrote to file");
                 messagesHistory.Add(toolCallResponse);
             }
+        }
+        if (toolCall.FunctionName.Equals("bash"))
+        {
+            var bashEnvelope = BashTool.GetEnvelopeFromChatTool(toolCall);
+            var commandResult = BashTool.UseTool(bashEnvelope);
+            var toolCallResponse = new ToolChatMessage(toolCall.Id, commandResult);
+            messagesHistory.Add(toolCallResponse);
         }
     }
 }
