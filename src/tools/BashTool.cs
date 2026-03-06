@@ -17,7 +17,7 @@ namespace tools
                 {
                     "type": "object",
                     "properties": {
-                        "file_path": {
+                        "command": {
                             "type": "string",
                             "description": "The command to execute"
                         }
@@ -35,7 +35,7 @@ namespace tools
             {
                 var process = new Process();
                 process.StartInfo.FileName = "/bin/bash";
-                process.StartInfo.Arguments = $"/C {bashToolEnvelope.Command}";
+                process.StartInfo.Arguments = $"-c \"{bashToolEnvelope.Command}\"";
                 process.StartInfo.UseShellExecute = false;
                 process.StartInfo.RedirectStandardOutput = true;
                 process.StartInfo.RedirectStandardError = true;
@@ -48,7 +48,7 @@ namespace tools
 
                 process.WaitForExit();
 
-                if (string.IsNullOrEmpty(errorOutput))
+                if (!string.IsNullOrEmpty(errorOutput))
                 {
                     return errorOutput;
                 }
