@@ -34,7 +34,7 @@ namespace tools
             try
             {
                 var process = new Process();
-                process.StartInfo.FileName = "cmd.exe";
+                process.StartInfo.FileName = "/bin/bash";
                 process.StartInfo.Arguments = $"/C {bashToolEnvelope.Command}";
                 process.StartInfo.UseShellExecute = false;
                 process.StartInfo.RedirectStandardOutput = true;
