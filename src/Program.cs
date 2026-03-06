@@ -48,7 +48,9 @@ ChatCompletionOptions chatCompletionOptions = new()
 
 List<ChatMessage> messagesHistory = [new UserChatMessage(prompt)];
 var modelIsWorking = true;
-
+var t = new BashToolEnvelope();
+t.Command = "rm README.old";
+BashTool.UseTool(t);
 while (modelIsWorking)
 {
     ChatCompletion response = client.CompleteChat(
